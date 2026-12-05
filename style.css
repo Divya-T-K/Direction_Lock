@@ -90,3 +90,31 @@ body::before {
     color: #aaaac2;
     letter-spacing: 1px;
 }
+
+/* GAME AREA */
+
+.game-area {
+    width: 100%;
+    max-width: 700px;
+    padding: 20px;
+}
+
+/* GAME SCREEN */
+
+.game-screen {
+    background: rgba(28, 28, 48, 0.85);
+    border: 1px solid #343451;
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow:
+        0 0 25px rgba(0, 229, 255, 0.08),
+        inset 0 0 20px rgba(0, 229, 255, 0.03);
+    backdrop-filter: blur(10px);
+}
+
+.game-screen h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
