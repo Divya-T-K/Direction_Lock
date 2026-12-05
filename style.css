@@ -118,3 +118,34 @@ body::before {
     margin-bottom: 15px;
     color: #ffffff;
 }
+
+.game-screen p {
+    color: #b8b8c7;
+    margin-bottom: 30px;
+}
+
+/* GAME INFORMATION CARDS */
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    font-size: 18px;
+    color: #00e5ff;
+}
+
+.game-info p {
+    background: #10101c;
+    border: 1px solid rgba(0, 229, 255, 0.7);
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+    transition: 0.3s ease;
+}
+
+.game-info p:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+}
