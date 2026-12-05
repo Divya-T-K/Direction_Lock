@@ -149,3 +149,35 @@ body::before {
     transform: translateY(-4px);
     box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
 }
+
+/* GAME CANVAS */
+
+#game-canvas {
+    width: 100%;
+    max-width: 600px;
+    background: #10101c;
+    border: 2px solid #00e5ff;
+    border-radius: 12px;
+    display: block;
+    margin: 20px auto;
+    box-shadow:
+        0 0 15px rgba(0, 229, 255, 0.3),
+        inset 0 0 15px rgba(0, 229, 255, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+/* START BUTTON */
+
+#start-button {
+    background: linear-gradient(135deg, #00e5ff, #00aaff);
+    color: #10101c;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+}
