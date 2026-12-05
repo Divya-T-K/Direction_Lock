@@ -61,3 +61,56 @@ extraStyles.textContent = `
     cursor: pointer;
     font-weight: bold;
 }
+
+.extra-game-controls button:hover {
+    background: #00e5ff;
+    color: #07111f;
+    box-shadow: 0 0 15px #00e5ff;
+}
+
+#combo-display {
+    color: #ffd700;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px;
+}
+
+#game-message {
+    color: #00e5ff;
+    text-align: center;
+    font-weight: bold;
+    min-height: 22px;
+}
+`;
+
+document.head.appendChild(extraStyles);
+
+
+// EXTRA BUTTONS
+
+const controls = document.createElement("div");
+controls.className = "extra-game-controls";
+
+const pauseButton = document.createElement("button");
+pauseButton.textContent = "PAUSE";
+
+const soundButton = document.createElement("button");
+soundButton.textContent = "🔊 SOUND ON";
+
+controls.appendChild(pauseButton);
+controls.appendChild(soundButton);
+
+startButton.insertAdjacentElement("afterend", controls);
+
+const comboDisplay = document.createElement("div");
+comboDisplay.id = "combo-display";
+comboDisplay.textContent = "COMBO: 0";
+
+controls.insertAdjacentElement("afterend", comboDisplay);
+
+const gameMessage = document.createElement("div");
+gameMessage.id = "game-message";
+
+comboDisplay.insertAdjacentElement("afterend", gameMessage);
+
