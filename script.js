@@ -298,3 +298,73 @@ function drawParticles() {
 
     ctx.globalAlpha = 1;
 }
+
+
+// SMOOTH PLAYER MOVEMENT
+
+function updatePlayer() {
+    const dx = player.targetX - player.x;
+    const dy = player.targetY - player.y;
+
+    player.x += dx * 0.18;
+    player.y += dy * 0.18;
+
+    if (Math.abs(dx) < 0.1) {
+        player.x = player.targetX;
+    }
+
+    if (Math.abs(dy) < 0.1) {
+        player.y = player.targetY;
+    }
+
+    // Create neon trail
+
+    trail.push({
+        x: player.x,
+        y: player.y,
+        life: 1
+    });
+
+    if (trail.length > 12) {
+        trail.shift();
+    }
+}
+
+
+// DRAW NEON TRAIL
+
+function drawTrail() {
+    trail.forEach((point, index) => {
+        ctx.globalAlpha = (index / trail.length) * 0.4;
+
+        ctx.fillStyle = "#00e5ff";
+
+        ctx.fillRect(
+            point.x,
+            point.y,
+            player.size,
+            player.size
+        );
+    });
+
+    ctx.globalAlpha = 1;
+}
+
+
+// DRAW PLAYER
+
+function drawPlayer() {
+    ctx.shadowBlur = 25;
+    ctx.shadowColor = "#00e5ff";
+
+    ctx.fillStyle = player.color;
+
+    ctx.fillRect(
+        player.x,
+        player.y,
+        player.size,
+        player.size
+    );
+
+    ctx.shadowBlur = 0;
+}
