@@ -210,3 +210,34 @@ body::before {
     box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
     transition: all 0.3s ease;
 }
+
+/* TIMER */
+
+#timer {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin: 12px;
+}
+
+/* FINAL SCORE */
+
+#final-score {
+    color: #00e5ff;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 0 0 12px #00e5ff;
+    margin: 15px;
+}
+
+/* EXTRA GAME CONTROLS */
+
+.extra-game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px auto;
+    flex-wrap: wrap;
+}
