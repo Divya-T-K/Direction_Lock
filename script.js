@@ -177,3 +177,65 @@ function playLevelUpSound() {
         playSound(1000, 0.2);
     }, 130);
 }
+
+function playGameOverSound() {
+    playSound(300, 0.25, "triangle");
+
+    setTimeout(() => {
+        playSound(180, 0.4, "triangle");
+    }, 200);
+}
+
+
+// BACKGROUND MUSIC
+
+function startMusic() {
+    if (!soundEnabled || !audioContext) return;
+
+    stopMusic();
+
+    [110, 164.81].forEach(frequency => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.value = 0.012;
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+
+        musicOscillators.push({ oscillator, gain });
+    });
+}
+
+function stopMusic() {
+    musicOscillators.forEach(item => {
+        try {
+            item.oscillator.stop();
+        } catch (error) {}
+    });
+
+    musicOscillators = [];
+}
+
+soundButton.addEventListener("click", function () {
+    soundEnabled = !soundEnabled;
+
+    soundButton.textContent = soundEnabled
+        ? "🔊 SOUND ON"
+        : "🔇 SOUND OFF";
+
+    if (soundEnabled) {
+        initializeAudio();
+
+        if (gameRunning && !gamePaused) {
+            startMusic();
+        }
+    } else {
+        stopMusic();
+    }
+});
+
