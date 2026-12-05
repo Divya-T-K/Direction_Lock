@@ -368,3 +368,70 @@ function drawPlayer() {
 
     ctx.shadowBlur = 0;
 }
+
+
+// DRAW GAME
+
+function drawGame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    drawTrail();
+    drawParticles();
+    drawPlayer();
+}
+
+
+// ANIMATION LOOP
+
+function animateGame() {
+    if (!gameRunning || gamePaused) return;
+
+    updatePlayer();
+    drawGame();
+
+    requestAnimationFrame(animateGame);
+}
+
+
+// START GAME
+
+startButton.addEventListener("click", function () {
+    clearInterval(timerInterval);
+
+    initializeAudio();
+
+    score = 0;
+    level = 1;
+    combo = 0;
+    timeLeft = 30;
+
+    particles = [];
+    trail = [];
+
+    player.x = 280;
+    player.y = 180;
+    player.targetX = 280;
+    player.targetY = 180;
+
+    gameRunning = true;
+    gamePaused = false;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("level").textContent = level;
+    document.getElementById("timer").textContent = "Time: 30";
+    document.getElementById("final-score").textContent = "";
+
+    comboDisplay.textContent = "COMBO: 0";
+    gameMessage.textContent = "";
+
+    startButton.textContent = "RESTART GAME";
+    pauseButton.textContent = "PAUSE";
+
+    showRandomDirection();
+
+    drawGame();
+    startTimer();
+    startMusic();
+
+    requestAnimationFrame(animateGame);
+});
