@@ -435,3 +435,64 @@ startButton.addEventListener("click", function () {
 
     requestAnimationFrame(animateGame);
 });
+
+
+// PLAYER MOVEMENT
+
+function movePlayer(direction) {
+    if (!gameRunning || gamePaused || !currentDirection) {
+        return;
+    }
+
+    const speed = 10 + (level - 1) * 2;
+
+    const correctMove = direction === currentDirection;
+
+    if (correctMove) {
+        score++;
+        combo++;
+
+        playCorrectSound();
+        createParticles();
+
+        gameMessage.textContent = "NICE MOVE!";
+
+        // ACTUAL MOVEMENT FIX
+
+        if (direction === "UP") {
+            player.targetY -= speed;
+        }
+
+        else if (direction === "DOWN") {
+            player.targetY += speed;
+        }
+
+        else if (direction === "LEFT") {
+            player.targetX -= speed;
+        }
+
+        else if (direction === "RIGHT") {
+            player.targetX += speed;
+        }
+
+        // Keep player inside canvas
+
+        player.targetX = Math.max(
+            0,
+            Math.min(canvas.width - player.size, player.targetX)
+        );
+
+        player.targetY = Math.max(
+            0,
+            Math.min(canvas.height - player.size, player.targetY)
+        );
+
+        // COMBO BONUS
+
+        if (combo % 3 === 0) {
+            score += 2;
+
+            gameMessage.textContent = "🔥 COMBO BONUS!";
+
+            playSound(850, 0.15);
+        }
