@@ -114,3 +114,66 @@ gameMessage.id = "game-message";
 
 comboDisplay.insertAdjacentElement("afterend", gameMessage);
 
+
+// AUDIO SYSTEM
+
+function initializeAudio() {
+    if (!audioContext) {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+            soundEnabled = false;
+            soundButton.textContent = "🔇 SOUND OFF";
+            return;
+        }
+
+        audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+}
+
+function playSound(frequency, duration, type = "sine") {
+    if (!soundEnabled || !audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(
+        frequency,
+        audioContext.currentTime
+    );
+
+    gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+}
+
+function playCorrectSound() {
+    playSound(600, 0.12);
+}
+
+function playWrongSound() {
+    playSound(170, 0.2, "triangle");
+}
+
+function playLevelUpSound() {
+    playSound(750, 0.15);
+
+    setTimeout(() => {
+        playSound(1000, 0.2);
+    }, 130);
+}
