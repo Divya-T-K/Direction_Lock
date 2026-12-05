@@ -415,3 +415,22 @@ body::before {
         font-size: 19px;
     }
 }
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 360px) {
+
+    .game-header h1 {
+        font-size: 24px;
+    }
+
+    .game-info p {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .mobile-controls button {
+        width: 52px;
+        height: 46px;
+    }
+}
