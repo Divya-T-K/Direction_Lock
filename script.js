@@ -496,3 +496,178 @@ function movePlayer(direction) {
 
             playSound(850, 0.15);
         }
+
+        // LEVEL UP
+
+        if (score >= level * 5) {
+            level++;
+
+            document.getElementById("level").textContent = level;
+
+            playLevelUpSound();
+
+            gameMessage.textContent =
+                "⭐ LEVEL " + level + " UNLOCKED!";
+        }
+
+        showRandomDirection();
+    }
+
+    else {
+        score = Math.max(0, score - 1);
+        combo = 0;
+
+        playWrongSound();
+
+        gameMessage.textContent = "WRONG DIRECTION!";
+
+        ctx.canvas.style.boxShadow = "0 0 20px #ff3030";
+
+        setTimeout(() => {
+            ctx.canvas.style.boxShadow =
+                "0 0 15px rgba(0, 229, 255, 0.3)";
+        }, 180);
+    }
+
+    comboDisplay.textContent = "COMBO: " + combo;
+
+    document.getElementById("score").textContent = score;
+}
+
+
+// KEYBOARD CONTROLS
+
+document.addEventListener("keydown", function (event) {
+    const keys = {
+        ArrowUp: "UP",
+        ArrowDown: "DOWN",
+        ArrowLeft: "LEFT",
+        ArrowRight: "RIGHT"
+    };
+
+    if (keys[event.key]) {
+        event.preventDefault();
+        movePlayer(keys[event.key]);
+    }
+
+    if (event.code === "Space" && gameRunning) {
+        event.preventDefault();
+        togglePause();
+    }
+});
+
+
+// MOBILE CONTROLS
+
+document.querySelectorAll(".mobile-controls button")
+.forEach(button => {
+    button.addEventListener("click", function () {
+        movePlayer(this.dataset.direction);
+    });
+});
+
+
+// PAUSE AND RESUME
+
+function togglePause() {
+    if (!gameRunning) return;
+
+    gamePaused = !gamePaused;
+
+    if (gamePaused) {
+        clearInterval(timerInterval);
+        stopMusic();
+
+        directionDisplay.textContent = "GAME PAUSED";
+
+        pauseButton.textContent = "RESUME";
+    }
+
+    else {
+        directionDisplay.textContent =
+            "FOLLOW: " + currentDirection;
+
+        pauseButton.textContent = "PAUSE";
+
+        startTimerInterval();
+        startMusic();
+
+        requestAnimationFrame(animateGame);
+    }
+}
+
+pauseButton.addEventListener("click", togglePause);
+
+
+// TIMER
+
+function startTimer() {
+    timeLeft = 30;
+
+    document.getElementById("timer").textContent =
+        "Time: " + timeLeft;
+
+    startTimerInterval();
+}
+
+function startTimerInterval() {
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(function () {
+        if (!gameRunning || gamePaused) return;
+
+        timeLeft--;
+
+        document.getElementById("timer").textContent =
+            "Time: " + timeLeft;
+
+        if (timeLeft <= 0) {
+            endGame();
+        }
+
+    }, 1000);
+}
+
+
+// GAME OVER
+
+function endGame() {
+    clearInterval(timerInterval);
+
+    gameRunning = false;
+    gamePaused = false;
+
+    currentDirection = "";
+
+    stopMusic();
+    playGameOverSound();
+
+    directionDisplay.textContent = "GAME OVER!";
+
+    startButton.textContent = "PLAY AGAIN";
+    pauseButton.textContent = "PAUSE";
+
+    document.getElementById("final-score").textContent =
+        "FINAL SCORE: " + score;
+
+    gameMessage.textContent = "TIME'S UP!";
+
+    if (score > highScore) {
+        highScore = score;
+
+        localStorage.setItem(
+            "directionLockHighScore",
+            highScore
+        );
+
+        document.getElementById("high-score").textContent =
+            highScore;
+
+        gameMessage.textContent = "🏆 NEW HIGH SCORE!";
+    }
+}
+
+
+// INITIAL DISPLAY
+
+drawGame();
