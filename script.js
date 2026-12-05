@@ -239,3 +239,62 @@ soundButton.addEventListener("click", function () {
     }
 });
 
+
+// RANDOM DIRECTION
+
+function showRandomDirection() {
+    let nextDirection;
+
+    do {
+        nextDirection =
+            directions[Math.floor(Math.random() * directions.length)];
+    } while (nextDirection === currentDirection);
+
+    currentDirection = nextDirection;
+
+    directionDisplay.textContent =
+        "FOLLOW: " + currentDirection;
+}
+
+
+// PARTICLE EFFECTS
+
+function createParticles() {
+    for (let i = 0; i < 12; i++) {
+        particles.push({
+            x: player.x + player.size / 2,
+            y: player.y + player.size / 2,
+            size: Math.random() * 5 + 2,
+            speedX: (Math.random() - 0.5) * 6,
+            speedY: (Math.random() - 0.5) * 6,
+            life: 1
+        });
+    }
+}
+
+function drawParticles() {
+    particles.forEach((particle, index) => {
+        particle.x += particle.speedX;
+        particle.y += particle.speedY;
+        particle.life -= 0.035;
+
+        ctx.globalAlpha = Math.max(0, particle.life);
+        ctx.fillStyle = "#00e5ff";
+
+        ctx.beginPath();
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.size,
+            0,
+            Math.PI * 2
+        );
+        ctx.fill();
+
+        if (particle.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+}
