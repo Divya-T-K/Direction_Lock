@@ -241,3 +241,35 @@ body::before {
     margin: 18px auto;
     flex-wrap: wrap;
 }
+
+.extra-game-controls button {
+    background: #10101c;
+    color: #00e5ff;
+    border: 1px solid #00e5ff;
+    border-radius: 8px;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.extra-game-controls button:hover {
+    background: #00e5ff;
+    color: #080817;
+    box-shadow: 0 0 18px #00e5ff;
+    transform: translateY(-3px);
+}
+
+/* COMBO COUNTER */
+
+#combo-display {
+    color: #ffd700;
+    font-size: 19px;
+    font-weight: bold;
+    text-align: center;
+    margin: 12px;
+    text-shadow: 0 0 12px #ffd700;
+    letter-spacing: 2px;
+}
